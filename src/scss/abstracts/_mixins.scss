@@ -1,0 +1,34 @@
+@use "sass:map";
+@use 'sass:math';
+@use './variables' as *;
+@use './functions' as *;
+
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin media($type, $breakpoint) {
+    $mediaType: 'min';
+    $width: $breakpoint;
+
+    @if (map.has-key($map: $breakpoints, $key: $breakpoint)) {
+        $width: map.get($breakpoints, $breakpoint);
+    } @else if math.is-unitless($width) {
+        $width: $width * 1px;
+    }
+
+    @if (map.has-key($map: $types, $key: $type)) {
+        $mediaType: $type;
+    }
+
+    @if ($mediaType == 'min') {
+        $width: $width + 1px;
+    }
+
+    @media (#{$mediaType}-width: $width) {
+        @content;
+    };
+}

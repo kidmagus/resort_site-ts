@@ -1,0 +1,13 @@
+// Breakpoints
+$breakpoints: (
+  mobile: 390px,
+  tablet: 767px,
+  tablet-lg: 900px,
+  tablet-xlg: 1024px,
+  desktop: 1440px,
+);
+
+$types: (
+    min: 'min',
+    max: 'max',
+);

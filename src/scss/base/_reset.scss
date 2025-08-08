@@ -1,0 +1,47 @@
+/* Ensure box-sizing consistency */
+*, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+}
+
+/* Remove default list styles */
+ul, ol {
+list-style: none;
+}
+
+/* Improve typography defaults */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+}
+
+/* Normalize images and videos */
+img, picture, video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Remove button & input inconsistencies */
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+/* Consistent link behavior */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Remove outline */
+:focus,
+:focus-visible {
+    outline: none;
+}

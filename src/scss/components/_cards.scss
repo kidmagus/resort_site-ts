@@ -1,0 +1,9 @@
+@use '../abstracts/mixins';
+@use '../abstracts/variables';
+
+
+.btn {
+    @include media ('min', 'tablet') {
+        padding: rem(10px) rem(20px);
+    }
+}

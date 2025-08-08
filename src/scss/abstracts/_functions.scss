@@ -1,0 +1,6 @@
+@use './variables' as *;
+
+@function rem($value) {
+  $remValue: calc($value / $font-base-size) + rem; 
+  @return $remValue;
+}

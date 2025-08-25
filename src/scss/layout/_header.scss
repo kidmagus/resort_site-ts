@@ -1,0 +1,76 @@
+@use '../abstracts/colors' as *;
+@use '../base/typography' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+.header {
+    background-color: $tertiary;
+    color: $light;
+    font-weight: $font-weight-semibold;
+
+    &__body {
+        padding: rem(12px);
+    }
+
+    &__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      
+    }
+
+    &__contacts {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: rem(20px);
+
+        &-item {
+            display: inline-flex;
+            align-items: center;
+            gap: rem(5px);
+
+            svg {
+                width: rem(32px);
+                height: rem(32px);
+                fill: $primary;
+            }
+
+            &--location {
+                display: none;
+
+                @include media ('min', 'tablet') {
+                    display: inline-flex;
+                }
+            }
+        }
+
+        &-info {
+            display: flex;
+            flex-direction: column;
+
+            &--title {
+                color: $grey;
+                font-size: $font-size-xs;
+            }
+
+            &--directions {
+                display: inline;
+                color: $primary;
+                text-decoration: underline;
+                font-size: $font-size-xs;
+            }
+        }
+    }
+
+    &__icons {
+        display: flex;
+        align-items: center;
+        gap: rem(14px);
+        svg {
+            width: rem(20px);
+            height: rem(24px);
+            fill: $light;
+        }
+    }
+}

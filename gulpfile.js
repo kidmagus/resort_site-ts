@@ -10,6 +10,7 @@ const cleanCSS = require('gulp-clean-css');
 const imagemin = require('gulp-imagemin');
 const plumber = require('gulp-plumber');
 const notify = require('gulp-notify');
+const svgSprite = require('gulp-svg-sprite');
 
 // Paths configuration
 const paths = {
@@ -77,19 +78,19 @@ gulp.task('html', () => {
       indent: true
     }))
     .pipe(gulp.dest(paths.dist.html))
-    .pipe(browserSync.stream());
+    .pipe(browserSync.reload({ stream: true })); 
 });
 
 // SCSS compilation
 gulp.task('scss', () => {
   return gulp.src(paths.src.scss)
     .pipe(plumber(errorHandler))
-    .pipe(sourcemaps.init())
+  //  .pipe(sourcemaps.init())
     .pipe(sass({
       outputStyle: 'expanded',
       includePaths: ['node_modules']
     }).on('error', sass.logError))
-    .pipe(sourcemaps.write('./maps'))
+  //  .pipe(sourcemaps.write('./maps'))
     .pipe(gulp.dest(paths.dist.css))
     .pipe(browserSync.stream());
 });
@@ -110,11 +111,11 @@ gulp.task('scss:build', () => {
 gulp.task('typescript', () => {
   return gulp.src(paths.src.ts)
     .pipe(plumber(errorHandler))
-    .pipe(sourcemaps.init())
+   // .pipe(sourcemaps.init())
     .pipe(tsProject())
-    .pipe(sourcemaps.write('./maps'))
+   // .pipe(sourcemaps.write('./maps'))
     .pipe(gulp.dest(paths.dist.js))
-    .pipe(browserSync.stream());
+    .pipe(browserSync.reload({ stream: true })); 
 });
 
 // TypeScript minified for production
@@ -157,6 +158,21 @@ gulp.task('svg', () => {
     .pipe(browserSync.stream());
 });
 
+// SVG Sprite task
+gulp.task('sprite', () => {
+  return gulp.src('src/assets/svg/**/*.svg') // source icons
+    .pipe(svgSprite({
+      mode: {
+        symbol: { // Create a single sprite file
+          sprite: '../sprite.svg',
+          example: false // set true if you want demo HTML generated
+        }
+      }
+    }))
+    .pipe(gulp.dest('dist/assets/svg'));
+});
+
+
 // Copy assets
 gulp.task('assets', () => {
   return gulp.src(paths.src.assets)
@@ -188,14 +204,14 @@ gulp.task('watch', () => {
 // Development tasks
 gulp.task('dev', gulp.series(
   'clean',
-  gulp.parallel('html', 'scss', 'typescript', 'images', 'svg', 'assets'),
+  gulp.parallel('html', 'scss', 'typescript', 'images', 'svg', 'assets', 'sprite'),
   gulp.parallel('serve', 'watch')
 ));
 
 // Build tasks
 gulp.task('build', gulp.series(
   'clean',
-  gulp.parallel('html', 'scss:build', 'typescript:build', 'images', 'svg', 'assets')
+  gulp.parallel('html', 'scss:build', 'typescript:build', 'images', 'svg', 'assets', 'sprite')
 ));
 
 // Default task
